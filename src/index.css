@@ -1,0 +1,24 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-spotify-base: #121212;
+  --color-spotify-card: #181818;
+  --color-spotify-hover: #282828;
+  --color-spotify-green: #1DB954;
+  --color-spotify-green-hover: #1ED760;
+  --color-spotify-muted: #B3B3B3;
+  --font-stencil: "Permanent Marker", cursive;
+}
+
+body {
+  background-color: var(--color-spotify-base);
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+}
+
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #121212; }
+::-webkit-scrollbar-thumb { background: #535353; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #7a7a7a; }

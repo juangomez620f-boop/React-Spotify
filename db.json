@@ -1,0 +1,364 @@
+{
+  "songs": [
+    {
+      "id": "1",
+      "title": "Creep",
+      "album": "Pablo Honey",
+      "genre": "Rock Alternativo",
+      "duration": 238,
+      "year": 1992,
+      "description": "El himno de angustia y alienación de Radiohead, un clásico de los 90.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAAu-Beab479QqSQOQESf_l4mDAThLE9DwEBhyaGmn408V_JpefXN9F04&s=10",
+      "audioUrl": "https://www.youtube.com/watch?v=XFkzRNyygfk",
+      "artist": {
+        "name": "Radiohead",
+        "bio": "Banda británica de rock alternativo.",
+        "email": "radiohead@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Frances limon",
+      "album": "Contrareloj",
+      "genre": "Rock en Español",
+      "duration": 245,
+      "year": 1998,
+      "description": "Un clásico de Los Enanitos Verdes que mezcla nostalgia y desamor.",
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/369d2d97a27dc0a82a88384fc256d036/1900x1900-000000-80-0-0.jpg",
+      "audioUrl": "https://youtu.be/jIwX3YozFQ4?si=5GHyQaNle48keVaC",
+      "artist": {
+        "name": "Los Enanitos Verdes",
+        "bio": "Banda argentina de rock.",
+        "email": "enanitos@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-21T12:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Asi de Grandes Son las Ideas",
+      "album": "Los de Atrás Vienen Conmigo",
+      "genre": "Alternativo",
+      "duration": 280,
+      "year": 2008,
+      "description": "El himno de Calle 13 que celebra el pensamiento crítico y la creatividad.",
+      "coverUrl": "https://images.genius.com/9908e182830e3f82162a8421ebd9f99f.1000x1000x1.jpg",
+      "audioUrl": "https://youtu.be/FK3HyJglFQ0?si=5EnBm5qMoTg5qaG5",
+      "artist": {
+        "name": "Calle 13",
+        "bio": "Dúo puertorriqueño de música urbana y alternativa.",
+        "email": "calle13@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-22T18:30:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Barrio Antioquia 2",
+      "album": "Sencillo",
+      "genre": "Reggaeton",
+      "duration": 198,
+      "year": 2023,
+      "description": "Blessd le canta a sus raíces y a su barrio con este pegajoso ritmo.",
+      "coverUrl": "https://i.ytimg.com/vi/Z7APWgSSTq4/maxresdefault.jpg",
+      "audioUrl": "https://youtu.be/Z7APWgSSTq4?si=qzEKPON1Cn79DyvJ",
+      "artist": {
+        "name": "Blessd",
+        "bio": "Cantante de reggaeton colombiano.",
+        "email": "blessd@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2026-11-23T15:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Sobreviviré",
+      "album": "Sobreviviré",
+      "genre": "Balada Pop",
+      "duration": 260,
+      "year": 2010,
+      "description": "Una balada llena de fuerza y resiliencia de Darío Gómez.",
+      "coverUrl": "https://i.scdn.co/image/ab67616d0000b27338586cffa75f1205c6ca4ac5",
+      "audioUrl": "https://youtu.be/tU2cmjNO7og?si=UlR7ovzNLlocRLPV",
+      "artist": {
+        "name": "Darío Gómez",
+        "bio": "El Rey del Despecho.",
+        "email": "dariogomez@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-19T11:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "I'm Still Standing",
+      "album": "Too Low for Zero",
+      "genre": "Pop Rock",
+      "duration": 182,
+      "year": 1983,
+      "description": "Un himno de superación y energía de Elton John.",
+      "coverUrl": "https://i.scdn.co/image/ab67616d0000b273eb11e2abccdca41f39ad3b89",
+      "audioUrl": "https://youtu.be/ZHwVBirqD2s?si=eQwVsJSp4jsSRC8n",
+      "artist": {
+        "name": "Elton John",
+        "bio": "Legendario cantante y compositor británico.",
+        "email": "elton@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-17T14:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "El Remate",
+      "album": "El Remate",
+      "genre": "Hip Hop",
+      "duration": 244,
+      "year": 2022,
+      "description": "Alcolirykoz y Armando Hernández rematan la fiesta de diciembre con sabor a barrio.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0l-9s4DWl-edRYIeV_ZjK61Vz7nZIHpk84vXDqGMkVPN1sQ1gJ1zogtg&s=10",
+      "audioUrl": "https://youtu.be/91MpFsZI9VA?si=RjAq94BW6cbCkRNN",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T10:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "El Rey del Despecho",
+      "album": "Anacolirykoz",
+      "genre": "Hip Hop",
+      "duration": 223,
+      "year": 2024,
+      "description": "Alcolirykoz se une a Sho-Hai para coronarse como el rey del despecho.",
+      "coverUrl": "https://images.genius.com/249b3b538a2f4b2db642cac9a8d2c349.1000x1000x1.png",
+      "audioUrl": "https://youtu.be/zDGNQdJelMk?si=TCaHgKNdLnXhF9qU",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T11:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "La Típica",
+      "album": "La Típica",
+      "genre": "Hip Hop",
+      "duration": 172,
+      "year": 2018,
+      "description": "Una crítica social y festiva sobre la Navidad en los barrios de Medellín.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJoTUA0fVL2D_QbCve2k9viPb2CK5yUMDLVTvR-UQxDb2x_QoL6bsYt7E&s=10",
+      "audioUrl": "https://youtu.be/LqoVJPFAbf4?si=6b6utLEY5a28QggZ",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T12:00:00.000Z"
+    },
+    {
+      "id": "11",
+      "title": "Tararea",
+      "album": "Servicios Ambulatorioz",
+      "genre": "Hip Hop",
+      "duration": 199,
+      "year": 2017,
+      "description": "La calle ampara y la música acompaña en este tema de Alcolirykoz.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZfomWhiYiJB7-bHigBqdPpjUWowd1JJOYkzcgPDVX8WbJT_xtOW3L2fA&s=10",
+      "audioUrl": "https://youtu.be/nmFdyBUAsfQ?si=C-AwxN_0iej18-nf",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T13:00:00.000Z"
+    },
+    {
+      "id": "12",
+      "title": "Normal",
+      "album": "Servicios Ambulatorioz",
+      "genre": "Hip Hop",
+      "duration": 202,
+      "year": 2019,
+      "description": "Un tema del álbum Servicios Ambulatorioz que explora lo cotidiano.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxNw5Vi-7PGE7xR_p8WACq6ZVjYTCgKb5Fs4sM8LTxZH3t-pw2kTbkNY4&s=10",
+      "audioUrl": "https://youtu.be/8I9p51miDQE?si=39GxI1qMIFOYV4uu",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T14:00:00.000Z"
+    },
+    {
+      "id": "13",
+      "title": "Sancocho en Leña",
+      "album": "Sancocho en Leña",
+      "genre": "Hip Hop",
+      "duration": 176,
+      "year": 2021,
+      "description": "Alcolirykoz celebra la Navidad y la unión en el barrio.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9Prymn2mvwv5wFIcMgAAGStXc4Ff8xIX_ulkfYA2qmrnjUcWIdpaMNF8&s=10",
+      "audioUrl": "https://youtu.be/IoSBNZE7VSE?si=JVfE9nD076Zi5VMy",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T15:00:00.000Z"
+    },
+    {
+      "id": "16",
+      "title": "Estetograma",
+      "album": "Anacolirykoz",
+      "genre": "Hip Hop",
+      "duration": 220,
+      "year": 2019,
+      "description": "Alcolirykoz y Daymé Arocena en una fusión única.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxiM_uAB-fMveuPc1_8RbBoiEoA87IP2auCnMnbuVMZnE-3QiDAdUBbgnP&s=10",
+      "audioUrl": "https://youtu.be/sdyvBtAm70k?si=TZ1HOqc_roXS8UEG",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2025-04-25T18:00:00.000Z"
+    },
+    {
+      "id": "17",
+      "title": "Todo Lo Bueno Tarda",
+      "album": "Aranjuez",
+      "genre": "Hip Hop",
+      "duration": 240,
+      "year": 2022,
+      "description": "Una reflexión sobre la paciencia y el éxito desde las montañas antioqueñas.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlwavefoz47ZDKdlce3c2xy6hBNSe3-kLmr-oGGzhcQj4KAybjg3FlflE&s=10",
+      "audioUrl": "https://youtu.be/0NAKpzOfVoY?si=iFzMTFs_1xui-JbU",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T19:00:00.000Z"
+    },
+    {
+      "id": "18",
+      "title": "Medellificación",
+      "album": "Anacolirykoz",
+      "genre": "Hip Hop",
+      "duration": 232,
+      "year": 2023,
+      "description": "Alcolirykoz y Jerónimo critican la gentrificación en Medellín.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu5HRakmtS60Yb4WhJcz9o7VrHLT9MmDoU9pebxHzq0LYH1seZzQFpI9Re&s=10",
+      "audioUrl": "https://youtu.be/TE1qzHz7goU?si=P26Gx-eDxkWEXJJ7",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": true,
+      "createdAt": "2025-04-25T20:00:00.000Z"
+    },
+    {
+      "id": "19",
+      "title": "Baño de Ruda",
+      "album": "Baño de Ruda",
+      "genre": "Hip Hop",
+      "duration": 189,
+      "year": 2021,
+      "description": "Un tema con energía de barrio y crítica social.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSnR-WsQWGE4qP90hyjbg1t3vxAOLchVkErJE-uezvAEw&s=10",
+      "audioUrl": "https://youtu.be/7eqzpjUu1_c?si=0RnZUxdJAbvECioB",
+      "artist": {
+        "name": "Alcolirykoz",
+        "bio": "Trío de rap de Medellín, Colombia.",
+        "email": "alcolirykoz@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2025-04-25T21:00:00.000Z"
+    },
+    {
+      "id": "20",
+      "title": "Para No Verte Más",
+      "album": "Tango 4",
+      "genre": "Ska",
+      "duration": 191,
+      "year": 1999,
+      "description": "El clásico de La Mosca Tsé-Tsé que nunca pasa de moda.",
+      "coverUrl": "https://cdn-images.dzcdn.net/images/cover/985fd5dae8931360cb89a536948e84fa/1900x1900-000000-81-0-0.jpg",
+      "audioUrl": "https://youtu.be/4MULjbUhIz4?si=RaCNtLC-foUfTVwx",
+      "artist": {
+        "name": "La Mosca Tsé-Tsé",
+        "bio": "Banda argentina de ska y rock.",
+        "email": "lamosca@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-25T10:00:00.000Z"
+    },
+    {
+      "id": "21",
+      "title": "Flaca",
+      "album": "Alta Suciedad",
+      "genre": "Rock Alternativo",
+      "duration": 272,
+      "year": 1997,
+      "description": "El tema más conocido de Andrés Calamaro en su etapa solista.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8vBxQogH2cVmt-yIwo6t54GbOG82U_78_m3yHKm0R0Yx6kS00ntEoueY&s=10",
+      "audioUrl": "https://youtu.be/UCF9oHXhDMU?si=9rFUvL4jLP5UdYO5",
+      "artist": {
+        "name": "Andrés Calamaro",
+        "bio": "Músico y compositor argentino.",
+        "email": "calamaro@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-25T11:00:00.000Z"
+    },
+    {
+      "id": "22",
+      "title": "Mil Horas",
+      "album": "Los Abuelos de la Nada",
+      "genre": "Rock en Español",
+      "duration": 168,
+      "year": 1983,
+      "description": "Un himno del rock argentino de Los Abuelos de la Nada.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTih3qzIyXYYhcHMEvhK2YmFMUC_3nCU8hbGTnnSw3GH4wTtcbwJeqN62E&s=10",
+      "audioUrl": "https://youtu.be/1To_Wz5RWi0?si=DEbQxf6vBX-vUCg1",
+      "artist": {
+        "name": "Los Abuelos de la Nada",
+        "bio": "Banda argentina de rock.",
+        "email": "abuelos@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-25T12:00:00.000Z"
+    },
+    {
+      "id": "23",
+      "title": "Lamento Boliviano",
+      "album": "Big Bang",
+      "genre": "Rock en Español",
+      "duration": 222,
+      "year": 1994,
+      "description": "El éxito de Los Enanitos Verdes que conquistó Latinoamérica.",
+      "coverUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5EzEFCsK4XUlzpeU_862mc7CmNILDWDqHDj2Jls6-EGvJpnKUtgqTZmU&s=10",
+      "audioUrl": "https://youtu.be/lYC5wlY8d6A?si=b7kUYXHbupLVvDXH",
+      "artist": {
+        "name": "Los Enanitos Verdes",
+        "bio": "Banda argentina de rock.",
+        "email": "enanitos@example.com"
+      },
+      "favorite": false,
+      "createdAt": "2026-11-25T13:00:00.000Z"
+    }
+  ]
+}
