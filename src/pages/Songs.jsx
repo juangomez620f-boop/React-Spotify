@@ -3,27 +3,34 @@ import SongCard from '../components/SongCard'
 import Spinner from '../components/Spinner'
 import { getSongs } from '../services/recipesApi'
 
-const GENRES = ['Todos', 'Hip Hop', 'Rock', 'Rock en Español', 'Pop', 'Salsa', 'Reggaeton', 'Balada', 'Electrónica']
+const PAGE_SIZE = 8
 
 const Songs = () => {
   const [songs, setSongs] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [search, setSearch] = useState('')
   const [genre, setGenre] = useState('Todos')
+
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
     getSongs()
       .then((data) => setSongs(data))
-      .catch((err) => console.error(err))
+      .catch(() => setError('No se pudo cargar el catálogo. Comprueba que la API esté activa.'))
       .finally(() => setLoading(false))
   }, [])
 
+  const genres = ['Todos', ...new Set(songs.map((song) => song.genre))]
   const filteredSongs = songs.filter(song => {
     const matchSearch = song.title.toLowerCase().includes(search.toLowerCase()) || 
                         song.artist.name.toLowerCase().includes(search.toLowerCase());
     const matchGenre = genre === 'Todos' || song.genre === genre;
     return matchSearch && matchGenre;
   });
+
+  const pageCount = Math.ceil(filteredSongs.length / PAGE_SIZE)
+  const visibleSongs = filteredSongs.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
   return (
     <div className="pb-10">
@@ -36,15 +43,17 @@ const Songs = () => {
             type="text" 
             placeholder="Buscar por título o artista..." 
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            aria-label="Buscar por título o artista"
+            onChange={(e) => { setSearch(e.target.value); setPage(1) }}
             className="bg-[#242424] text-white px-4 py-2 rounded-full outline-none focus:ring-2 ring-spotify-green w-64"
           />
           <select 
             value={genre}
-            onChange={(e) => setGenre(e.target.value)}
+            aria-label="Filtrar por género"
+            onChange={(e) => { setGenre(e.target.value); setPage(1) }}
             className="bg-[#242424] text-white px-4 py-2 rounded-full outline-none cursor-pointer focus:ring-2 ring-spotify-green"
           >
-            {GENRES.map(g => (
+            {genres.map(g => (
               <option key={g} value={g}>{g}</option>
             ))}
           </select>
@@ -52,17 +61,25 @@ const Songs = () => {
       </div>
 
       {loading && <Spinner />}
+      {error && <p role="alert" className="text-red-300">{error}</p>}
       
-      {!loading && filteredSongs.length === 0 && (
+      {!loading && !error && filteredSongs.length === 0 && (
         <p className="text-spotify-muted text-center mt-10">No se encontraron canciones con esos filtros.</p>
       )}
 
-      {!loading && filteredSongs.length > 0 && (
+      {!loading && !error && filteredSongs.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredSongs.map((s) => (
+          {visibleSongs.map((s) => (
             <SongCard key={s.id} song={s} songList={filteredSongs} />
           ))}
         </div>
+      )}
+      {!loading && !error && pageCount > 1 && (
+        <nav aria-label="Paginación" className="mt-6 flex items-center justify-center gap-4 text-white">
+          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)} className="disabled:opacity-40">Anterior</button>
+          <span aria-live="polite">Página {page} de {pageCount}</span>
+          <button type="button" disabled={page === pageCount} onClick={() => setPage(page + 1)} className="disabled:opacity-40">Siguiente</button>
+        </nav>
       )}
     </div>
   )

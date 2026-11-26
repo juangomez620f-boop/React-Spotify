@@ -10,6 +10,10 @@ const SongCard = ({ song, songList = [] }) => {
   const isThisSongPlaying = currentSong?.id === song.id && isPlaying
   const [isFavorite, setIsFavorite] = useState(song.favorite)
 
+  const [expanded, setExpanded] = useState(false)
+  const description = song.description ?? ''
+  const longDescription = description.length > 100
+
   const handleToggleFavorite = async (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -47,6 +51,16 @@ const SongCard = ({ song, songList = [] }) => {
           <FiHeart fill={isFavorite ? 'currentColor' : 'none'} size={18} />
         </button>
       </div>
+      {description && (
+        <p className="mt-3 text-sm text-spotify-muted">
+          {longDescription && !expanded ? description.slice(0, 100).trimEnd() + '…' : description}
+        </p>
+      )}
+      {longDescription && (
+        <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="mt-2 text-sm text-spotify-green">
+          {expanded ? 'Ver menos' : 'Ver más'}
+        </button>
+      )}
     </div>
   )
 }
