@@ -24,13 +24,13 @@ const SongDetail = () => {
   return (
     <div className="pb-10">
       <title>{song.title + " | React-Spotify"}</title>
-      <header className="bg-gradient-to-b from-spotify-green to-spotify-base rounded-xl p-8 flex items-end gap-6 mb-8 shadow-lg">
+      <header className="bg-gradient-to-b from-spotify-green to-spotify-base rounded-xl p-5 sm:p-8 flex flex-col sm:flex-row items-start sm:items-end gap-6 mb-8 shadow-lg">
         <div className="w-48 h-48 bg-black rounded-lg shadow-2xl overflow-hidden">
           <img src={song.coverUrl || "https://placehold.co/300x300/282828/FFFFFF?text=Music"} alt={song.title} className="w-full h-full object-cover" />
         </div>
         <div>
           <p className="text-white text-sm uppercase font-bold tracking-wider mb-2">Canción</p>
-          <h1 className="text-5xl font-black text-white mb-4">{song.title}</h1>
+          <h1 className="text-3xl sm:text-5xl break-words font-black text-white mb-4">{song.title}</h1>
           <p className="text-white/90 font-medium">
             <span className="text-white font-bold">{song.artist?.name}</span> · {song.album} · {song.genre} · {song.year} · {song.duration} s
           </p>

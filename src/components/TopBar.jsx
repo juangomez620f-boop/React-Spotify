@@ -42,10 +42,10 @@ const TopBar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-spotify-base/90 backdrop-blur flex items-center justify-between px-6 py-4 mb-6">
-        <div className="flex items-center gap-2 bg-spotify-hover rounded-full px-4 py-2 w-full max-w-md group focus-within:ring-2 ring-white/20 transition-all">
+      <header className="sticky top-0 z-50 bg-spotify-base/90 backdrop-blur flex items-center justify-between gap-3 px-4 sm:px-6 py-4 mb-6">
+        <div className="flex items-center gap-2 bg-spotify-hover rounded-full px-4 py-2 min-w-0 w-full max-w-md group focus-within:ring-2 ring-white/20 transition-all">
           <FiSearch className="text-spotify-muted group-focus-within:text-white transition-colors" />
-          <input type="search" placeholder="¿Qué quieres escuchar?" className="bg-transparent outline-none text-white placeholder:text-spotify-muted w-full text-sm font-medium" />
+          <input type="search" placeholder="¿Qué quieres escuchar?" className="bg-transparent outline-none text-white placeholder:text-spotify-muted min-w-0 w-full text-sm font-medium" />
         </div>
         
         <div className="relative" ref={menuRef}>
@@ -74,7 +74,7 @@ const TopBar = () => {
       {/* MODAL DE PERFIL */}
       {modalType === 'profile' && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
-          <div className="bg-[#282828] p-8 rounded-lg shadow-2xl w-full max-w-md relative">
+          <div className="bg-[#282828] p-8 rounded-lg shadow-2xl min-w-0 w-full max-w-md relative">
             <button onClick={() => setModalType(null)} className="absolute top-4 right-4 text-spotify-muted hover:text-white"><FiX size={24} /></button>
             <h2 className="text-2xl font-bold text-white mb-6">Editar Perfil</h2>
             
@@ -109,7 +109,7 @@ const TopBar = () => {
       {/* MODAL DE CONFIGURACIÓN */}
       {modalType === 'settings' && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-[100]">
-          <div className="bg-[#282828] p-8 rounded-lg shadow-2xl w-full max-w-md relative">
+          <div className="bg-[#282828] p-8 rounded-lg shadow-2xl min-w-0 w-full max-w-md relative">
             <button onClick={() => setModalType(null)} className="absolute top-4 right-4 text-spotify-muted hover:text-white"><FiX size={24} /></button>
             <h2 className="text-2xl font-bold text-white mb-6">Configuración</h2>
             

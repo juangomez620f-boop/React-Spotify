@@ -7,9 +7,9 @@ import PlayerBar from '../components/PlayerBar'
 const MainLayout = () => (
   <div className="min-h-screen bg-spotify-base">
     <Sidebar />
-    <main className="ml-64 min-h-screen pb-24">
+    <main className="lg:ml-64 min-h-screen pb-24">
       <TopBar />
-      <div className="px-6 pb-10">
+      <div className="px-4 sm:px-6 pb-10">
         <Outlet />
       </div>
     </main>
