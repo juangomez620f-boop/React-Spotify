@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import Hero from '../components/Hero'
+import Card from '../components/Card'
 import SongCard from '../components/SongCard'
 import Spinner from '../components/Spinner'
 import { getLatestSongs } from '../services/recipesApi'
@@ -32,8 +33,9 @@ const Home = () => {
         {/* Card 1: Artistas */}
         <Link 
           to="/add-song" 
-          className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1f1f1f] to-[#121212] border border-[#282828] hover:border-spotify-green transition-all duration-300 p-6 flex items-center gap-6 shadow-lg"
+          className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1f1f1f] to-[#121212] border border-[#282828] hover:border-spotify-green transition-all duration-300 block shadow-lg"
         >
+          <Card bg="bg-transparent" className="relative flex items-center gap-3 sm:gap-6">
           <div className="absolute inset-0 bg-spotify-green opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
           <div className="bg-spotify-green/20 p-4 rounded-full text-spotify-green group-hover:scale-110 transition-transform duration-300">
             <FiPlusCircle size={40} />
@@ -42,13 +44,15 @@ const Home = () => {
             <h2 className="text-2xl font-bold text-white mb-1 group-hover:text-spotify-green transition-colors">Sube tu música</h2>
             <p className="text-spotify-muted text-sm">Agrega nuevas canciones al catálogo.</p>
           </div>
+          </Card>
         </Link>
 
         {/* Card 2: Oyentes */}
         <Link 
           to="/songs" 
-          className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1f1f1f] to-[#121212] border border-[#282828] hover:border-white transition-all duration-300 p-6 flex items-center gap-6 shadow-lg"
+          className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-[#1f1f1f] to-[#121212] border border-[#282828] hover:border-white transition-all duration-300 block shadow-lg"
         >
+          <Card bg="bg-transparent" className="relative flex items-center gap-3 sm:gap-6">
           <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
           <div className="bg-white/10 p-4 rounded-full text-white group-hover:scale-110 transition-transform duration-300">
             <FiHeadphones size={40} />
@@ -57,6 +61,7 @@ const Home = () => {
             <h2 className="text-2xl font-bold text-white mb-1">Escuchar ahora</h2>
             <p className="text-spotify-muted text-sm">Explora la lista completa de canciones.</p>
           </div>
+          </Card>
         </Link>
       </div>
 

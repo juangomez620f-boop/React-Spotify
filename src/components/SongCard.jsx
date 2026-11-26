@@ -1,37 +1,16 @@
 ﻿import { Link } from 'react-router'
-import { FiHeart, FiPlay, FiPause } from 'react-icons/fi'
+import { FiPlay, FiPause } from 'react-icons/fi'
 import { usePlayer } from '../context/playerContextState'
-import { patchSong } from '../services/recipesApi'
-import { startTransition, useOptimistic, useState } from 'react'
-import { toast } from 'react-toastify'
+import { useState } from 'react'
+import FavoriteButton from './FavoriteButton'
 
 const SongCard = ({ song, songList = [], onFavoriteChange }) => {
   const { playSong, currentSong, isPlaying } = usePlayer()
   const isThisSongPlaying = currentSong?.id === song.id && isPlaying
-  const [isFavorite, setOptimisticFavorite] = useOptimistic(Boolean(song.favorite))
-  const [savingFavorite, setSavingFavorite] = useState(false)
-
   const [expanded, setExpanded] = useState(false)
   const description = song.description ?? ''
   const longDescription = description.length > 100
 
-  const handleToggleFavorite = () => {
-    const favorite = !isFavorite
-    setSavingFavorite(true)
-
-    startTransition(async () => {
-      setOptimisticFavorite(favorite)
-      try {
-        const updatedSong = await patchSong(song.id, { favorite })
-        startTransition(() => onFavoriteChange(updatedSong))
-        toast.success(favorite ? 'Añadida a favoritas' : 'Quitada de favoritas')
-      } catch {
-        toast.error('No se pudo actualizar la canción en favoritas.')
-      } finally {
-        setSavingFavorite(false)
-      }
-    })
-  }
 
   return (
     <div className="bg-spotify-card hover:bg-spotify-hover transition rounded-lg p-4 group cursor-pointer relative">
@@ -50,9 +29,7 @@ const SongCard = ({ song, songList = [], onFavoriteChange }) => {
 
       <div className="flex items-center justify-between mt-3 relative z-10">
         <span className="text-xs text-spotify-muted truncate">{song.genre}</span>
-        <button type="button" aria-label="Favorita" aria-pressed={isFavorite} disabled={savingFavorite} onClick={handleToggleFavorite} className={`transition p-1 ${isFavorite ? 'text-spotify-green' : 'text-spotify-muted hover:text-white'}`}>
-          <FiHeart fill={isFavorite ? 'currentColor' : 'none'} size={18} />
-        </button>
+        <FavoriteButton song={song} onFavoriteChange={onFavoriteChange} />
       </div>
       {description && (
         <p className="mt-3 text-sm text-spotify-muted">

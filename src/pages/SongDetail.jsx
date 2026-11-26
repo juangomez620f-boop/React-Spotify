@@ -1,11 +1,15 @@
 ﻿import { useLoaderData, Link, useNavigate } from 'react-router'
+import { useState } from 'react'
+import FavoriteButton from '../components/FavoriteButton'
 import { toast } from 'react-toastify'
 import { FiArrowLeft, FiTrash2, FiEdit, FiPlay, FiPause } from 'react-icons/fi'
 import { deleteSong } from '../services/recipesApi'
 import { usePlayer } from '../context/playerContextState'
 
 const SongDetail = () => {
-  const song = useLoaderData()
+  const loadedSong = useLoaderData()
+  const [updatedSong, setUpdatedSong] = useState(null)
+  const song = updatedSong?.id === loadedSong.id ? updatedSong : loadedSong
   const navigate = useNavigate()
   const { playSong, currentSong, isPlaying } = usePlayer()
   const isThisSongPlaying = currentSong?.id === song.id && isPlaying
@@ -45,6 +49,7 @@ const SongDetail = () => {
           {isThisSongPlaying ? 'Pausar' : 'Reproducir'}
         </button>
 
+        <FavoriteButton key={song.id} song={song} onFavoriteChange={setUpdatedSong} />
         <Link to={`/edit-song/${song.id}`} className="flex items-center gap-2 bg-spotify-hover text-white px-5 py-3 rounded-full font-semibold hover:bg-opacity-80 transition"><FiEdit /> Editar</Link>
         <button onClick={handleDelete} className="flex items-center gap-2 bg-red-600/80 text-white px-5 py-3 rounded-full font-semibold hover:bg-red-500 transition"><FiTrash2 /> Eliminar</button>
       </div>
