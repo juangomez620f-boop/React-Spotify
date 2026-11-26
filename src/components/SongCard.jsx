@@ -2,32 +2,35 @@
 import { FiHeart, FiPlay, FiPause } from 'react-icons/fi'
 import { usePlayer } from '../context/PlayerContext'
 import { patchSong } from '../services/recipesApi'
-import { useState } from 'react'
+import { startTransition, useOptimistic, useState } from 'react'
 import { toast } from 'react-toastify'
 
-const SongCard = ({ song, songList = [] }) => {
+const SongCard = ({ song, songList = [], onFavoriteChange }) => {
   const { playSong, currentSong, isPlaying } = usePlayer()
   const isThisSongPlaying = currentSong?.id === song.id && isPlaying
-  const [isFavorite, setIsFavorite] = useState(song.favorite)
+  const [isFavorite, setOptimisticFavorite] = useOptimistic(Boolean(song.favorite))
+  const [savingFavorite, setSavingFavorite] = useState(false)
 
   const [expanded, setExpanded] = useState(false)
   const description = song.description ?? ''
   const longDescription = description.length > 100
 
-  const handleToggleFavorite = async (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const newStatus = !isFavorite;
-    setIsFavorite(newStatus);
+  const handleToggleFavorite = () => {
+    const favorite = !isFavorite
+    setSavingFavorite(true)
 
-    try {
-      await patchSong(song.id, { favorite: newStatus });
-      song.favorite = newStatus; 
-      toast.success(newStatus ? 'Añadida a favoritas' : 'Quitada de favoritas', { autoClose: 1500 });
-    } catch (err) {
-      setIsFavorite(!newStatus); 
-      toast.error('Error al guardar');
-    }
+    startTransition(async () => {
+      setOptimisticFavorite(favorite)
+      try {
+        const updatedSong = await patchSong(song.id, { favorite })
+        startTransition(() => onFavoriteChange(updatedSong))
+        toast.success(favorite ? 'Añadida a favoritas' : 'Quitada de favoritas')
+      } catch {
+        toast.error('No se pudo actualizar la canción en favoritas.')
+      } finally {
+        setSavingFavorite(false)
+      }
+    })
   }
 
   return (
@@ -47,7 +50,7 @@ const SongCard = ({ song, songList = [] }) => {
 
       <div className="flex items-center justify-between mt-3 relative z-10">
         <span className="text-xs text-spotify-muted truncate">{song.genre}</span>
-        <button onClick={handleToggleFavorite} className={`transition p-1 ${isFavorite ? 'text-spotify-green' : 'text-spotify-muted hover:text-white'}`}>
+        <button type="button" aria-label="Favorita" aria-pressed={isFavorite} disabled={savingFavorite} onClick={handleToggleFavorite} className={`transition p-1 ${isFavorite ? 'text-spotify-green' : 'text-spotify-muted hover:text-white'}`}>
           <FiHeart fill={isFavorite ? 'currentColor' : 'none'} size={18} />
         </button>
       </div>

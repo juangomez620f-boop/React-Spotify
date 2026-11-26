@@ -32,6 +32,10 @@ const Songs = () => {
   const pageCount = Math.ceil(filteredSongs.length / PAGE_SIZE)
   const visibleSongs = filteredSongs.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
+  const handleFavoriteChange = (updatedSong) => {
+    setSongs((previous) => previous.map((song) => song.id === updatedSong.id ? updatedSong : song))
+  }
+
   return (
     <div className="pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
@@ -70,7 +74,7 @@ const Songs = () => {
       {!loading && !error && filteredSongs.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {visibleSongs.map((s) => (
-            <SongCard key={s.id} song={s} songList={filteredSongs} />
+            <SongCard key={s.id} song={s} onFavoriteChange={handleFavoriteChange} songList={filteredSongs} />
           ))}
         </div>
       )}

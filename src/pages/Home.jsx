@@ -19,6 +19,10 @@ const Home = () => {
 
   const recentSongs = songs.slice(0, 3);
 
+  const handleFavoriteChange = (updatedSong) => {
+    setSongs((previous) => previous.map((song) => song.id === updatedSong.id ? updatedSong : song))
+  }
+
   return (
     <div className="pb-10">
       <Hero />
@@ -71,7 +75,7 @@ const Home = () => {
       {!loading && songs.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {recentSongs.map((s) => (
-            <SongCard key={s.id} song={s} songList={songs} />
+            <SongCard key={s.id} song={s} onFavoriteChange={handleFavoriteChange} songList={songs} />
           ))}
         </div>
       )}
