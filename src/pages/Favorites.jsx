@@ -27,6 +27,7 @@ const Favorites = () => {
 
   return (
     <div>
+      <title>Favoritas | React-Spotify</title>
       <h1 className="text-3xl font-bold text-white mb-6">Tus favoritas</h1>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {songs.map((s) => (

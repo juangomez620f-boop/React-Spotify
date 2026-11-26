@@ -16,7 +16,7 @@ export const getSongById = async (id) => {
 }
 
 export const getLatestSongs = async (limit = 3) => {
-  const response = await fetch(`${API_URL}?_sort=-createdAt&_limit=${limit}`)
+  const response = await fetch(`${API_URL}?_sort=createdAt&_order=desc&_limit=${limit}`)
   return checkResponse(response)
 }
 

@@ -51,10 +51,13 @@ const EditSong = () => {
     }
   }
 
-  if (loading || !form) return <p className="text-white p-8">Cargando...</p>
+  if (loading) return <p className="text-white p-8">Cargando...</p>
+
+  if (!form) return <p role="alert" className="text-red-300">No se pudo cargar la canción.</p>
 
   return (
     <form noValidate onSubmit={handleSubmit} className="max-w-3xl pb-10">
+      <title>Editar canción | React-Spotify</title>
       <h1 className="text-3xl font-bold text-white mb-6">Editar canción</h1>
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">

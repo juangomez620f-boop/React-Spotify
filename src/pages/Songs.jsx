@@ -38,6 +38,7 @@ const Songs = () => {
 
   return (
     <div className="pb-10">
+      <title>Canciones | React-Spotify</title>
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <h1 className="text-3xl font-bold text-white">Canciones</h1>
         

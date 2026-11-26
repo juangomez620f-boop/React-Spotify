@@ -1,6 +1,6 @@
 ﻿import { Link } from 'react-router'
 import { FiHeart, FiPlay, FiPause } from 'react-icons/fi'
-import { usePlayer } from '../context/PlayerContext'
+import { usePlayer } from '../context/playerContextState'
 import { patchSong } from '../services/recipesApi'
 import { startTransition, useOptimistic, useState } from 'react'
 import { toast } from 'react-toastify'

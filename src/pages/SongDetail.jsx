@@ -1,12 +1,8 @@
 ﻿import { useLoaderData, Link, useNavigate } from 'react-router'
 import { toast } from 'react-toastify'
 import { FiArrowLeft, FiTrash2, FiEdit, FiPlay, FiPause } from 'react-icons/fi'
-import { getSongById, deleteSong } from '../services/recipesApi'
-import { usePlayer } from '../context/PlayerContext'
-
-export const songLoader = async ({ params }) => {
-  return await getSongById(params.id)
-}
+import { deleteSong } from '../services/recipesApi'
+import { usePlayer } from '../context/playerContextState'
 
 const SongDetail = () => {
   const song = useLoaderData()
@@ -27,6 +23,7 @@ const SongDetail = () => {
 
   return (
     <div className="pb-10">
+      <title>{song.title + " | React-Spotify"}</title>
       <header className="bg-gradient-to-b from-spotify-green to-spotify-base rounded-xl p-8 flex items-end gap-6 mb-8 shadow-lg">
         <div className="w-48 h-48 bg-black rounded-lg shadow-2xl overflow-hidden">
           <img src={song.coverUrl || "https://placehold.co/300x300/282828/FFFFFF?text=Music"} alt={song.title} className="w-full h-full object-cover" />
@@ -35,7 +32,7 @@ const SongDetail = () => {
           <p className="text-white text-sm uppercase font-bold tracking-wider mb-2">Canción</p>
           <h1 className="text-5xl font-black text-white mb-4">{song.title}</h1>
           <p className="text-white/90 font-medium">
-            <span className="text-white font-bold">{song.artist?.name}</span> · {song.album} · {song.genre} · {song.year}
+            <span className="text-white font-bold">{song.artist?.name}</span> · {song.album} · {song.genre} · {song.year} · {song.duration} s
           </p>
         </div>
       </header>
@@ -58,6 +55,7 @@ const SongDetail = () => {
         <h2 className="text-2xl font-bold text-white mb-4">Sobre el artista</h2>
         <p className="text-white mb-2 font-bold">{song.artist.name}</p>
         <p className="text-spotify-muted mb-2">{song.artist.bio}</p>
+        <p className="text-spotify-muted">{song.artist.email}</p>
       </section>
     </div>
   )

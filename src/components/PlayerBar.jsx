@@ -1,4 +1,4 @@
-﻿import { usePlayer } from '../context/PlayerContext'
+﻿import { usePlayer } from '../context/playerContextState'
 import { FiPlay, FiPause, FiSkipBack, FiSkipForward, FiVolume2, FiVolumeX, FiRepeat, FiShuffle } from 'react-icons/fi'
 
 const PlayerBar = () => {

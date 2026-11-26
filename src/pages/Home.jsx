@@ -3,21 +3,20 @@ import { Link } from 'react-router'
 import Hero from '../components/Hero'
 import SongCard from '../components/SongCard'
 import Spinner from '../components/Spinner'
-import { getSongs } from '../services/recipesApi'
+import { getLatestSongs } from '../services/recipesApi'
 import { FiPlusCircle, FiHeadphones, FiTrendingUp } from 'react-icons/fi'
 
 const Home = () => {
   const [songs, setSongs] = useState([])
+  const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    getSongs()
+    getLatestSongs()
       .then((data) => setSongs(data))
-      .catch((err) => console.error(err))
+      .catch(() => setError(true))
       .finally(() => setLoading(false))
   }, [])
-
-  const recentSongs = songs.slice(0, 3);
 
   const handleFavoriteChange = (updatedSong) => {
     setSongs((previous) => previous.map((song) => song.id === updatedSong.id ? updatedSong : song))
@@ -25,6 +24,7 @@ const Home = () => {
 
   return (
     <div className="pb-10">
+      <title>Inicio | React-Spotify</title>
       <Hero />
       
       {/* Sección de Acciones Rápidas */}
@@ -72,9 +72,10 @@ const Home = () => {
       </div>
 
       {loading && <Spinner />}
+      {error && <p role="alert" className="text-red-300">No se pudieron cargar las canciones recientes.</p>}
       {!loading && songs.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {recentSongs.map((s) => (
+          {songs.map((s) => (
             <SongCard key={s.id} song={s} onFavoriteChange={handleFavoriteChange} songList={songs} />
           ))}
         </div>

@@ -32,6 +32,7 @@ const Stats = () => {
 
   return (
     <div className="max-w-4xl mx-auto">
+      <title>Estadísticas | React-Spotify</title>
       <header className="flex items-center justify-between mb-8">
         <h1 className="text-4xl font-black text-white">Tu resumen musical</h1>
         <Link to="/" className="text-spotify-muted hover:text-white flex items-center gap-2"><FiArrowLeft /> Volver</Link>

@@ -1,9 +1,7 @@
-﻿import { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { useStats } from '../hooks/useStats'
 
-const PlayerContext = createContext()
-
-export const usePlayer = () => useContext(PlayerContext)
+import { PlayerContext } from './playerContextState'
 
 export const PlayerProvider = ({ children }) => {
   const [currentSong, setCurrentSong] = useState(null)
@@ -88,16 +86,16 @@ export const PlayerProvider = ({ children }) => {
   const toggleRepeat = () => setRepeatMode(prev => prev === 'none' ? 'all' : prev === 'all' ? 'one' : 'none')
   const toggleShuffle = () => setIsShuffle(!isShuffle)
 
-  const sendCommand = (func, args = '') => {
+  const sendCommand = useCallback((func, args = '') => {
     if (iframeRef.current && iframeRef.current.contentWindow) {
       iframeRef.current.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
     }
-  }
+  }, [])
 
-  const seek = (seconds) => {
+  const seek = useCallback((seconds) => {
     sendCommand('seekTo', [seconds, true]);
     setProgress(seconds);
-  }
+  }, [sendCommand])
 
   useEffect(() => {
     if (isPlaying) {
@@ -123,11 +121,11 @@ export const PlayerProvider = ({ children }) => {
       clearInterval(intervalRef.current);
     }
     return () => clearInterval(intervalRef.current);
-  }, [isPlaying, currentSong, nextSong, repeatMode, addTime]);
+  }, [isPlaying, currentSong, nextSong, repeatMode, addTime, seek, sendCommand]);
 
   useEffect(() => {
     sendCommand('setVolume', [volume]);
-  }, [volume]);
+  }, [volume, sendCommand]);
 
   return (
     <PlayerContext.Provider value={{ 

@@ -50,6 +50,7 @@ const AddSong = () => {
 
   return (
     <form noValidate onSubmit={handleSubmit} className="max-w-3xl pb-10">
+      <title>Subir canción | React-Spotify</title>
       <h1 className="text-3xl font-bold text-white mb-6">Subir canción</h1>
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
