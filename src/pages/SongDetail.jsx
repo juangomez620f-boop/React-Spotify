@@ -57,6 +57,16 @@ const SongDetail = () => {
         <p className="text-spotify-muted mb-2">{song.artist.bio}</p>
         <p className="text-spotify-muted">{song.artist.email}</p>
       </section>
+      {song.credits?.length > 0 && (
+        <section className="mt-6 rounded-lg bg-spotify-card p-6">
+          <h2 className="mb-3 text-xl font-bold text-white">Colaboradores</h2>
+          <ul className="list-disc pl-5 text-spotify-muted">
+            {song.credits.map(({ name, role }, index) => (
+              <li key={index}>{name} · {role}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }

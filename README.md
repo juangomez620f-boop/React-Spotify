@@ -1,16 +1,21 @@
-# React + Vite
+# React-Spotify
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Catálogo musical académico con React 19 y Vite. Permite explorar canciones, filtrar por título, artista y género, gestionar el catálogo y guardar favoritas. Los datos iniciales incluyen 20 canciones y se sirven con JSON Server.
 
-Currently, two official plugins are available:
+## Instalación y ejecución
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Usa Node.js 24 y npm. En la raíz del proyecto ejecuta:
 
-## React Compiler
+```bash
+npm ci
+npm start
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Abre http://localhost:3000. El comando inicia Vite y JSON Server. La API está en http://localhost:5000/songs y Vite redirige las solicitudes a `/api/songs`.
 
-## Expanding the ESLint configuration
+También puedes iniciar los procesos por separado con `npm run server` y `npm run dev` en dos terminales.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run lint
+npm run build
+```

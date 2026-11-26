@@ -25,5 +25,9 @@ export function validateSong(song) {
     errors.email = 'Introduce un correo válido.'
   }
 
+  if (song.credits?.some(({ name, role }) => !name.trim() || !role.trim())) {
+    errors.credits = 'Completa el nombre y el rol de cada colaborador o elimina la fila.'
+  }
+
   return errors
 }
