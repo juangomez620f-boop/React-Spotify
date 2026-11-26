@@ -1,6 +1,6 @@
 # React-Spotify
 
-Catálogo musical académico con React 19 y Vite. Permite explorar canciones, filtrar por título, artista y género, gestionar el catálogo y guardar favoritas. Los datos iniciales incluyen 20 canciones y se sirven con JSON Server.
+React-Spotify es un catálogo de música que hice como proyecto de clase. Puedes buscar canciones, agregarlas al catálogo y guardar las que más te gustan. La app está hecha con React 19 y Vite. JSON Server carga las 20 canciones iniciales desde `db.json`.
 
 ## Instalación y ejecución
 
@@ -37,7 +37,7 @@ El catálogo filtra la colección completa antes de paginarla en el cliente. As�
 
 El corazón refleja la acción inmediatamente. Si el `PATCH` falla, `useOptimistic` revierte el estado y aparece un aviso. Cuando la API confirma el cambio, la vista usa el registro devuelto. En Favoritas, quitar una canción la elimina de esa vista.
 
-Los títulos nativos de React 19 identifican la vista en la pestaña y permiten mostrar el nombre de la canción en el detalle.
+Cada pantalla tiene su propio título en la pestaña del navegador. Cuando abres una canción, la pestaña muestra su nombre.
 
 ## Problemas resueltos
 
@@ -46,11 +46,24 @@ Los títulos nativos de React 19 identifican la vista en la pestaña y permiten 
 3. Los formularios dependían de los avisos del navegador. Ahora comparten reglas de validación y muestran mensajes asociados a los campos.
 4. La portada tomaba los primeros registros en el orden de almacenamiento. Ahora la API ordena por fecha de creación descendente y limita el resultado a tres.
 
-## Verificación antes de entregar
+## Lista de verificación
 
-- Ejecutar `npm run lint` y `npm run build`.
-- Abrir portada, catálogo, detalle y formulario.
-- Probar búsqueda, filtro, paginación y quitar una favorita.
-- Probar crear, editar y eliminar una canción de ejemplo.
-- Mostrar al instructor la equivalencia de colaboradores para RF-11 y la paginación en el cliente para RF-14.
-- Completar la lista de verificación de la guía y preparar la sustentación.
+- [x] Portada, catálogo, búsqueda, filtro y paginación comprobados.
+- [x] Detalle con loader, ruta 404 y error visible para un identificador inexistente.
+- [x] Creación, edición y eliminación probadas con una canción temporal.
+- [x] Vistas principales revisadas a 360, 768 y 1280 px.
+- [x] Favoritas persistentes y reversión de la actualización cuando falla la API.
+- [x] Validación por campo y colaboradores dinámicos.
+- [x] ESLint y compilación de producción sin errores.
+- [x] Catálogo inicial de 20 canciones, instrucciones y cuatro capturas.
+- [ ] Confirmar con el instructor las equivalencias RF-11 y RF-14.
+- [ ] Entregar el repositorio y sustentar el proyecto.
+
+## Capturas
+
+| Vista | Captura |
+| --- | --- |
+| Portada | ![Portada](docs/capturas/portada.png) |
+| Catálogo | ![Catálogo](docs/capturas/catalogo.png) |
+| Detalle | ![Detalle de una canción](docs/capturas/detalle.png) |
+| Formulario | ![Formulario para subir una canción](docs/capturas/formulario.png) |
