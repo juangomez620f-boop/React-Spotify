@@ -1,7 +1,11 @@
 ﻿const API_URL = '/api/songs'
 
 const checkResponse = async (response) => {
-  if (!response.ok) throw new Error(`Error ${response.status}: ${response.statusText}`)
+  if (!response.ok) {
+    const error = new Error(`Error ${response.status}: ${response.statusText}`)
+    error.status = response.status
+    throw error
+  }
   return response.json()
 }
 
